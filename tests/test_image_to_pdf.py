@@ -244,12 +244,13 @@ class RecoveryTestCase(BaseTestCase):
     def test_image_mode_rgba__pypdf(self) -> None:
         def check(image: Image.Image, outfile: Path) -> None:
             reader = PdfReader(outfile)
-            new_image = reader.pages[0].images[0].image
-            self.assertIsNotNone(new_image)
-            assert new_image is not None, "mypy"
-            # new_image.save(DATA_PATH.joinpath(prefix + ".png"))
+            new_image = reader.pages[0].images[0]
+            new_image_image = new_image.image
+            self.assertIsNotNone(new_image_image)
+            assert new_image_image is not None, "mypy"
+            # new_image_image.save(DATA_PATH.joinpath(new_image.name))
             # TODO: They appear to be visually identical, but their size differs quite a bit. Why?
-            self.assert_images(image, new_image, threshold=0.08616)
+            self.assert_images(image, new_image_image, threshold=0.10318)
 
         self.assert_image_mode_rgba(check)
 

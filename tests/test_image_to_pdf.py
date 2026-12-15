@@ -55,13 +55,14 @@ from __future__ import annotations
 import shutil
 import subprocess
 import time
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from io import BytesIO
 from operator import attrgetter
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from types import TracebackType
-from typing import Any, Callable, Generator
+from typing import Any
 from unittest import mock, TestCase
 
 import image_to_pdf
